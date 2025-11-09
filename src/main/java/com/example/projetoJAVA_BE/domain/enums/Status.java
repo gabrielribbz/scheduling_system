@@ -1,4 +1,3 @@
-// path: src/main/java/com/example/projetoJAVA_BE/domain/enums/Status.java
 package com.example.projetoJAVA_BE.domain.enums;
 
 public enum Status {
@@ -31,6 +30,6 @@ public enum Status {
                 return x;
             }
         }
-        throw new IllegalArgumentException("Status inválido");
+        throw new IllegalArgumentException("Status inválido: " + cod);
     }
 }

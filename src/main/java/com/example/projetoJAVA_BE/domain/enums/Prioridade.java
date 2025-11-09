@@ -1,4 +1,3 @@
-// path: src/main/java/com/example/projetoJAVA_BE/domain/enums/Prioridade.java
 package com.example.projetoJAVA_BE.domain.enums;
 
 public enum Prioridade {
@@ -31,6 +30,6 @@ public enum Prioridade {
                 return x;
             }
         }
-        throw new IllegalArgumentException("Prioridade inválida");
+        throw new IllegalArgumentException("Prioridade inválida: " + cod);
     }
 }

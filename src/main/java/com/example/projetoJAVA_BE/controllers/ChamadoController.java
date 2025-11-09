@@ -1,36 +1,58 @@
-// path: src/main/java/com/example/projetoJAVA_BE/controllers/ChamadoController.java
 package com.example.projetoJAVA_BE.controllers;
 
 import com.example.projetoJAVA_BE.domain.ChamadoEntity;
-import com.example.projetoJAVA_BE.repositories.ChamadoRepository;
+import com.example.projetoJAVA_BE.dtos.ChamadoDTO;
+import com.example.projetoJAVA_BE.services.ChamadoService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.List;
-import java.util.Optional;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping(value = "/chamados")
 public class ChamadoController {
 
     @Autowired
-    private ChamadoRepository repository;
+    private ChamadoService chamadoService;
 
     @GetMapping(value = "/{id}")
-    public ResponseEntity<ChamadoEntity> findById(@PathVariable Integer id) { // MUDOU para <Chamado>
-        Optional<ChamadoEntity> obj = repository.findById(id);
-
-        if (obj.isPresent()) {
-            return ResponseEntity.ok().body(obj.get()); // MUDOU para retornar o objeto diretamente
-        }
-
-        return ResponseEntity.notFound().build();
+    public ResponseEntity<ChamadoDTO> findById(@PathVariable Integer id) {
+        ChamadoEntity obj = chamadoService.findById(id);
+        return ResponseEntity.ok().body(new ChamadoDTO(obj));
     }
 
     @GetMapping
-    public ResponseEntity<List<ChamadoEntity>> findAll() { // MUDOU para <List<Chamado>>
-        List<ChamadoEntity> list = repository.findAll();
-        return ResponseEntity.ok().body(list); // MUDOU para retornar a lista diretamente
+    public ResponseEntity<List<ChamadoDTO>> findAll() {
+        List<ChamadoEntity> list = chamadoService.findAll();
+        List<ChamadoDTO> listDTO = list.stream()
+                .map(ChamadoDTO::new)
+                .collect(Collectors.toList());
+        return ResponseEntity.ok().body(listDTO);
+    }
+
+    @PostMapping
+    public ResponseEntity<ChamadoDTO> create(@Valid @RequestBody ChamadoDTO objDTO) {
+        ChamadoEntity newObj = chamadoService.create(objDTO);
+        URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}").buildAndExpand(newObj.getId()).toUri();
+        return ResponseEntity.created(uri).build();
+    }
+
+    @PutMapping(value = "/{id}")
+    public ResponseEntity<ChamadoDTO> update(@PathVariable Integer id, @Valid @RequestBody ChamadoDTO objDTO) {
+        ChamadoEntity obj = chamadoService.update(id, objDTO);
+        return ResponseEntity.ok().body(new ChamadoDTO(obj));
+    }
+
+
+    @DeleteMapping(value = "/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Integer id) {
+        chamadoService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }

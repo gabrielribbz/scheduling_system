@@ -3,20 +3,31 @@ package com.example.projetoJAVA_BE.dtos;
 import com.example.projetoJAVA_BE.domain.PessoaEntity;
 import com.example.projetoJAVA_BE.domain.enums.Perfil;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.validation.constraints.NotNull;
 
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class PessoaDTO implements Serializable {
+public abstract class PessoaDTO implements Serializable {
     private static final long serialVersionUID = 1L;
 
     protected Integer id;
+
+    @NotNull(message = "O campo NOME é obrigatório")
     protected String nome;
+
+    @NotNull(message = "O campo CPF é obrigatório")
     protected String cpf;
+
+    @NotNull(message = "O campo EMAIL é obrigatório")
     protected String email;
-    protected Set<Perfil> perfis;
+
+    @NotNull(message = "O campo SENHA é obrigatório")
+    protected String senha;
+
+    protected Set<Integer> perfis;
 
     @JsonFormat(pattern = "dd/MM/yyyy")
     protected LocalDate dataCriacao;
@@ -25,15 +36,17 @@ public class PessoaDTO implements Serializable {
         super();
     }
 
-    public PessoaDTO(PessoaEntity pessoa) {
-        this.id = pessoa.getId();
-        this.nome = pessoa.getNome();
-        this.cpf = pessoa.getCpf();
-        this.email = pessoa.getEmail();
-        this.perfis = pessoa.getPerfis();
-        this.dataCriacao = pessoa.getDataCriacao();
+    // Construtor genérico que subclasses podem usar
+    public PessoaDTO(PessoaEntity obj, Set<Perfil> perfis) {
+        this.id = obj.getId();
+        this.nome = obj.getNome();
+        this.cpf = obj.getCpf();
+        this.email = obj.getEmail();
+        this.perfis = perfis.stream().map(Perfil::getCodigo).collect(Collectors.toSet());
+        this.dataCriacao = obj.getDataCriacao();
     }
 
+    // Getters e Setters
     public Integer getId() {
         return id;
     }
@@ -66,11 +79,19 @@ public class PessoaDTO implements Serializable {
         this.email = email;
     }
 
-    public Set<Perfil> getPerfis() {
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
+    }
+
+    public Set<Integer> getPerfis() {
         return perfis;
     }
 
-    public void setPerfis(Set<Perfil> perfis) {
+    public void setPerfis(Set<Integer> perfis) {
         this.perfis = perfis;
     }
 

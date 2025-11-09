@@ -1,18 +1,16 @@
-// path: src/main/java/com/example/projetoJAVA_BE/domain/Chamado.java
 package com.example.projetoJAVA_BE.domain;
 
 import com.example.projetoJAVA_BE.domain.enums.Prioridade;
 import com.example.projetoJAVA_BE.domain.enums.Status;
-import com.example.projetoJAVA_BE.dtos.ChamadoDTO;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
-import org.springframework.beans.BeanUtils;
 
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Objects;
 
 @Entity
+@Table(name = "chamados")
 public class ChamadoEntity implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -26,37 +24,39 @@ public class ChamadoEntity implements Serializable {
     @JsonFormat(pattern = "dd/MM/yyyy")
     private LocalDate dataFechamento;
 
+    @Enumerated(EnumType.ORDINAL) // Salva o Enum como 0, 1, 2
     private Prioridade prioridade;
+
+    @Enumerated(EnumType.ORDINAL) // Salva o Enum como 0, 1, 2
     private Status status;
+
     private String titulo;
     private String observacoes;
 
     @ManyToOne
-    @JoinColumn(name = "tecnico_id")
-    private TecnicoEntity tecnicoEntity;
+    @JoinColumn(name = "tecnico_id") // Coluna no BD
+    private TecnicoEntity tecnico; // Variável Java
 
     @ManyToOne
-    @JoinColumn(name = "cliente_id")
-    private ClienteEntity clienteEntity;
+    @JoinColumn(name = "cliente_id") // Coluna no BD
+    private ClienteEntity cliente; // Variável Java
 
     public ChamadoEntity() {
         super();
     }
 
-    public ChamadoEntity(ChamadoDTO chamado) {
-        BeanUtils.copyProperties(chamado, this);
-    }
-
-    public ChamadoEntity(Integer id, Prioridade prioridade, Status status, String titulo, String observacoes, TecnicoEntity tecnicoEntity, ClienteEntity clienteEntity) {
+    public ChamadoEntity(Integer id, Prioridade prioridade, Status status, String titulo, String observacoes, TecnicoEntity tecnico, ClienteEntity cliente) {
         super();
         this.id = id;
         this.prioridade = prioridade;
         this.status = status;
         this.titulo = titulo;
         this.observacoes = observacoes;
-        this.tecnicoEntity = tecnicoEntity;
-        this.clienteEntity = clienteEntity;
+        this.tecnico = tecnico;
+        this.cliente = cliente;
     }
+
+    // Getters e Setters
 
     public Integer getId() {
         return id;
@@ -115,27 +115,27 @@ public class ChamadoEntity implements Serializable {
     }
 
     public TecnicoEntity getTecnico() {
-        return tecnicoEntity;
+        return tecnico;
     }
 
     public void setTecnico(TecnicoEntity tecnicoEntity) {
-        this.tecnicoEntity = tecnicoEntity;
+        this.tecnico = tecnicoEntity;
     }
 
     public ClienteEntity getCliente() {
-        return clienteEntity;
+        return cliente;
     }
 
     public void setCliente(ClienteEntity clienteEntity) {
-        this.clienteEntity = clienteEntity;
+        this.cliente = clienteEntity;
     }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        ChamadoEntity chamadoEntity = (ChamadoEntity) o;
-        return Objects.equals(id, chamadoEntity.id);
+        ChamadoEntity that = (ChamadoEntity) o;
+        return Objects.equals(id, that.id);
     }
 
     @Override

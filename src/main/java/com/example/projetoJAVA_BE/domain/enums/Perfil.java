@@ -1,4 +1,3 @@
-
 package com.example.projetoJAVA_BE.domain.enums;
 
 public enum Perfil {
@@ -31,6 +30,6 @@ public enum Perfil {
                 return x;
             }
         }
-        throw new IllegalArgumentException("Perfil inválido");
+        throw new IllegalArgumentException("Perfil inválido: " + cod);
     }
 }

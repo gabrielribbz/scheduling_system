@@ -1,9 +1,8 @@
 package com.example.projetoJAVA_BE.dtos;
 
 import com.example.projetoJAVA_BE.domain.ChamadoEntity;
-import com.example.projetoJAVA_BE.domain.enums.Prioridade;
-import com.example.projetoJAVA_BE.domain.enums.Status;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.validation.constraints.NotNull;
 
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -14,44 +13,52 @@ public class ChamadoDTO implements Serializable {
     private Integer id;
 
     @JsonFormat(pattern = "dd/MM/yyyy")
-    private LocalDate dataAbertura;
+    private LocalDate dataAbertura = LocalDate.now();
 
     @JsonFormat(pattern = "dd/MM/yyyy")
     private LocalDate dataFechamento;
 
-    private Prioridade prioridade;
-    private Status status;
+    @NotNull(message = "O campo PRIORIDADE é obrigatório")
+    private Integer prioridade;
+
+    @NotNull(message = "O campo STATUS é obrigatório")
+    private Integer status;
+
+    @NotNull(message = "O campo TÍTULO é obrigatório")
     private String titulo;
+
+    @NotNull(message = "O campo OBSERVAÇÕES é obrigatório")
     private String observacoes;
 
-    private Integer tecnicoId;
+    @NotNull(message = "O campo TÉCNICO é obrigatório")
+    private Integer tecnico;
+
+    @NotNull(message = "O campo CLIENTE é obrigatório")
+    private Integer cliente;
+
+    // Campos "extra" para a RESPOSTA (GET)
     private String nomeTecnico;
-    private Integer clienteId;
     private String nomeCliente;
 
     public ChamadoDTO() {
         super();
     }
 
-    public ChamadoDTO(ChamadoEntity chamado) {
-        this.id = chamado.getId();
-        this.dataAbertura = chamado.getDataAbertura();
-        this.dataFechamento = chamado.getDataFechamento();
-        this.prioridade = chamado.getPrioridade();
-        this.status = chamado.getStatus();
-        this.titulo = chamado.getTitulo();
-        this.observacoes = chamado.getObservacoes();
-
-        if (chamado.getTecnico() != null) {
-            this.tecnicoId = chamado.getTecnico().getId();
-            this.nomeTecnico = chamado.getTecnico().getNome();
-        }
-
-        if (chamado.getCliente() != null) {
-            this.clienteId = chamado.getCliente().getId();
-            this.nomeCliente = chamado.getCliente().getNome();
-        }
+    public ChamadoDTO(ChamadoEntity obj) {
+        this.id = obj.getId();
+        this.dataAbertura = obj.getDataAbertura();
+        this.dataFechamento = obj.getDataFechamento();
+        this.prioridade = obj.getPrioridade().getCodigo();
+        this.status = obj.getStatus().getCodigo();
+        this.titulo = obj.getTitulo();
+        this.observacoes = obj.getObservacoes();
+        this.tecnico = obj.getTecnico().getId();
+        this.cliente = obj.getCliente().getId();
+        this.nomeTecnico = obj.getTecnico().getNome();
+        this.nomeCliente = obj.getCliente().getNome();
     }
+
+    // Getters e Setters
 
     public Integer getId() {
         return id;
@@ -77,19 +84,19 @@ public class ChamadoDTO implements Serializable {
         this.dataFechamento = dataFechamento;
     }
 
-    public Prioridade getPrioridade() {
+    public Integer getPrioridade() {
         return prioridade;
     }
 
-    public void setPrioridade(Prioridade prioridade) {
+    public void setPrioridade(Integer prioridade) {
         this.prioridade = prioridade;
     }
 
-    public Status getStatus() {
+    public Integer getStatus() {
         return status;
     }
 
-    public void setStatus(Status status) {
+    public void setStatus(Integer status) {
         this.status = status;
     }
 
@@ -109,12 +116,20 @@ public class ChamadoDTO implements Serializable {
         this.observacoes = observacoes;
     }
 
-    public Integer getTecnicoId() {
-        return tecnicoId;
+    public Integer getTecnico() {
+        return tecnico;
     }
 
-    public void setTecnicoId(Integer tecnicoId) {
-        this.tecnicoId = tecnicoId;
+    public void setTecnico(Integer tecnico) {
+        this.tecnico = tecnico;
+    }
+
+    public Integer getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Integer cliente) {
+        this.cliente = cliente;
     }
 
     public String getNomeTecnico() {
@@ -123,14 +138,6 @@ public class ChamadoDTO implements Serializable {
 
     public void setNomeTecnico(String nomeTecnico) {
         this.nomeTecnico = nomeTecnico;
-    }
-
-    public Integer getClienteId() {
-        return clienteId;
-    }
-
-    public void setClienteId(Integer clienteId) {
-        this.clienteId = clienteId;
     }
 
     public String getNomeCliente() {

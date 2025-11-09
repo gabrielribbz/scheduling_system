@@ -1,19 +1,14 @@
-
 package com.example.projetoJAVA_BE.domain;
 
-import com.example.projetoJAVA_BE.domain.enums.Perfil;
+// Remova as importações de Perfil, Set, HashSet, Collectors
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.util.HashSet;
 import java.util.Objects;
-import java.util.Set;
-import java.util.stream.Collectors;
 
-@Entity
-@Inheritance(strategy = InheritanceType.JOINED)
+@MappedSuperclass
 public abstract class PessoaEntity implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -31,16 +26,15 @@ public abstract class PessoaEntity implements Serializable {
 
     protected String senha;
 
-    @ElementCollection(fetch = FetchType.EAGER)
-    @CollectionTable(name = "PERFIS")
-    protected Set<Integer> perfis = new HashSet<>();
+    // --- CAMPO PERFIS E MÉTODOS RELACIONADOS FORAM REMOVIDOS DAQUI ---
+    // A lógica foi movida para as classes filhas
 
     @JsonFormat(pattern = "dd/MM/yyyy")
     protected LocalDate dataCriacao = LocalDate.now();
 
     public PessoaEntity() {
         super();
-        addPerfil(Perfil.CLIENTE);
+        // Lógica de addPerfil() foi removida daqui
     }
 
     public PessoaEntity(Integer id, String nome, String cpf, String email, String senha) {
@@ -50,8 +44,9 @@ public abstract class PessoaEntity implements Serializable {
         this.cpf = cpf;
         this.email = email;
         this.senha = senha;
-        addPerfil(Perfil.CLIENTE);
     }
+
+    // --- Getters e Setters (sem perfis) ---
 
     public Integer getId() {
         return id;
@@ -93,14 +88,6 @@ public abstract class PessoaEntity implements Serializable {
         this.senha = senha;
     }
 
-    public Set<Perfil> getPerfis() {
-        return perfis.stream().map(Perfil::toEnum).collect(Collectors.toSet());
-    }
-
-    public void addPerfil(Perfil perfil) {
-        this.perfis.add(perfil.getCodigo());
-    }
-
     public LocalDate getDataCriacao() {
         return dataCriacao;
     }
@@ -113,8 +100,8 @@ public abstract class PessoaEntity implements Serializable {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        PessoaEntity pessoaEntity = (PessoaEntity) o;
-        return Objects.equals(id, pessoaEntity.id) && Objects.equals(cpf, pessoaEntity.cpf);
+        PessoaEntity that = (PessoaEntity) o;
+        return Objects.equals(id, that.id) && Objects.equals(cpf, that.cpf);
     }
 
     @Override
