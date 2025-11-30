@@ -1,8 +1,8 @@
 package com.example.projetoJAVA_BE.controllers;
 
-import com.example.projetoJAVA_BE.domain.ClienteEntity;
-import com.example.projetoJAVA_BE.dtos.ClienteDTO;
-import com.example.projetoJAVA_BE.services.ClienteService;
+import com.example.projetoJAVA_BE.domain.ClientEntity;
+import com.example.projetoJAVA_BE.dtos.ClientDTO;
+import com.example.projetoJAVA_BE.services.ClientService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -14,46 +14,46 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping(value = "/clientes")
-public class ClienteController {
+@RequestMapping(value = "/clients")
+public class ClientController {
 
     @Autowired
-    private ClienteService clienteService;
+    private ClientService clientService;
 
     @GetMapping(value = "/{id}")
-    public ResponseEntity<ClienteDTO> findById(@PathVariable Integer id) {
-        ClienteEntity obj = clienteService.findById(id);
-        ClienteDTO objDTO = new ClienteDTO(obj);
+    public ResponseEntity<ClientDTO> findById(@PathVariable Integer id) {
+        ClientEntity obj = clientService.findById(id);
+        ClientDTO objDTO = new ClientDTO(obj);
         return ResponseEntity.ok().body(objDTO);
     }
 
     @GetMapping
-    public ResponseEntity<List<ClienteDTO>> findAll() {
-        List<ClienteEntity> list = clienteService.findAll();
-        List<ClienteDTO> listDTO = list.stream()
-                .map(obj -> new ClienteDTO(obj))
+    public ResponseEntity<List<ClientDTO>> findAll() {
+        List<ClientEntity> list = clientService.findAll();
+        List<ClientDTO> listDTO = list.stream()
+                .map(obj -> new ClientDTO(obj))
                 .collect(Collectors.toList());
         return ResponseEntity.ok().body(listDTO);
     }
 
     @PostMapping
-    public ResponseEntity<ClienteDTO> create(@Valid @RequestBody ClienteDTO objDTO) {
-        ClienteEntity newObj = clienteService.create(objDTO);
+    public ResponseEntity<ClientDTO> create(@Valid @RequestBody ClientDTO objDTO) {
+        ClientEntity newObj = clientService.create(objDTO);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}").buildAndExpand(newObj.getId()).toUri();
         return ResponseEntity.created(uri).build();
     }
 
     @PutMapping(value = "/{id}")
-    public ResponseEntity<ClienteDTO> update(@PathVariable Integer id, @Valid @RequestBody ClienteDTO objDTO) {
-        ClienteEntity obj = clienteService.update(id, objDTO);
-        ClienteDTO newObjDTO = new ClienteDTO(obj);
+    public ResponseEntity<ClientDTO> update(@PathVariable Integer id, @Valid @RequestBody ClientDTO objDTO) {
+        ClientEntity obj = clientService.update(id, objDTO);
+        ClientDTO newObjDTO = new ClientDTO(obj);
         return ResponseEntity.ok().body(newObjDTO);
     }
 
     @DeleteMapping(value = "/{id}")
     public ResponseEntity<Void> delete(@PathVariable Integer id) {
-        clienteService.delete(id);
+        clientService.delete(id);
         return ResponseEntity.noContent().build();
     }
 }

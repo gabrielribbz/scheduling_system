@@ -1,6 +1,5 @@
 package com.example.projetoJAVA_BE.services.exceptions;
 
-
 public class ObjectNotFoundException extends RuntimeException {
     private static final long serialVersionUID = 1L;
 

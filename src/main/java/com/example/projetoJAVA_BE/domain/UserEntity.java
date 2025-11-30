@@ -1,6 +1,5 @@
 package com.example.projetoJAVA_BE.domain;
 
-// Remova as importações de Perfil, Set, HashSet, Collectors
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 
@@ -9,7 +8,7 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 @MappedSuperclass
-public abstract class PessoaEntity implements Serializable {
+public abstract class UserEntity implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
@@ -26,18 +25,14 @@ public abstract class PessoaEntity implements Serializable {
 
     protected String senha;
 
-    // --- CAMPO PERFIS E MÉTODOS RELACIONADOS FORAM REMOVIDOS DAQUI ---
-    // A lógica foi movida para as classes filhas
-
     @JsonFormat(pattern = "dd/MM/yyyy")
     protected LocalDate dataCriacao = LocalDate.now();
 
-    public PessoaEntity() {
+    public UserEntity() {
         super();
-        // Lógica de addPerfil() foi removida daqui
     }
 
-    public PessoaEntity(Integer id, String nome, String cpf, String email, String senha) {
+    public UserEntity(Integer id, String nome, String cpf, String email, String senha) {
         super();
         this.id = id;
         this.nome = nome;
@@ -45,8 +40,6 @@ public abstract class PessoaEntity implements Serializable {
         this.email = email;
         this.senha = senha;
     }
-
-    // --- Getters e Setters (sem perfis) ---
 
     public Integer getId() {
         return id;
@@ -100,7 +93,7 @@ public abstract class PessoaEntity implements Serializable {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        PessoaEntity that = (PessoaEntity) o;
+        UserEntity that = (UserEntity) o;
         return Objects.equals(id, that.id) && Objects.equals(cpf, that.cpf);
     }
 
